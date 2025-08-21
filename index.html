@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>6Sparks - Sistema de RPG</title>
+  <meta name="description" content="Site de apresentação do sistema narrativista 6Sparks, com as 6 regras primordiais em colunas lado a lado." />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-dark:#0a0a12; /* fundo quase preto */
+    --bg-dark2:#141428; 
+    --card:#1d1f2b;     /* cartões */
+    --card-border:#2a2d3f;
+    --spark-yellow:#facc15; /* amarelo faísca */
+    --spark-orange:#fb923c; /* laranja */
+    --spark-red:#ef4444;    /* vermelho fogo */
+    --fg:#e5e7eb;           /* texto principal */
+    --fg-muted:#9ca3af;     /* texto secundário */
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+    color:var(--fg); background:linear-gradient(180deg,var(--bg-dark),var(--bg-dark2));
+    line-height:1.6;
+    font-size: 14px;
+  }
+  header{position:sticky; top:0; background:rgba(10,10,18,.95); border-bottom:1px solid var(--card-border); z-index:50}
+  .wrap{
+    width:100%;       /* ocupa toda a largura */
+    margin:0;         /* remove margem auto centralizada */
+    padding:0px 7px; /* apenas um respiro mínimo */
+  }
+  .brand{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .brand-info{display:flex; align-items:center; gap:12px;}
+
+
+
+
+.logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+
+  font-size: 48px;
+  user-select: none;
+  letter-spacing: 1px;
+}
+
+.logo .number {
+  position: absolute;
+  font-size: 70px;
+  font-weight: 900;
+  font-family: 'Poppins', sans-serif; /* mesma fonte das letras */
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700, #ff4500); /* gradiente laranja */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.logo .number.six {
+  font-family: 'Orbitron', sans-serif !important;
+}
+
+
+.logo .text::after {
+  content: none; /* brilho removido */
+}
+
+.logo .text {
+  position: relative;
+  color: #fff; /* Sparks em branco */
+  z-index: 2;
+  font-size: 24px;
+  letter-spacing: 5px; /* espaçamento entre letras */
+  transform: translateY(20px); /* move o texto 20px para baixo */
+  text-shadow: 2px 2px 0 #000; /* sombra preta */
+}
+
+
+
+
+/* Removido o brilho animado da logo */
+.logo .text::after {
+  content: none;
+}
+
+
+  .title{font-weight:800; color:var(--spark-yellow)}
+  .subtitle{margin:0; color:var(--fg-muted); font-size:.95rem}
+  .donation{display:flex; align-items:center; gap:12px;}
+  .donation p{margin:0; font-size:.9rem; color:var(--spark-orange);}
+
+
+  .hero{padding:40px 16px 24px}
+  .hero h1{margin:0 0 8px; font-size:clamp(1.6rem, 2vw, 2.2rem); color:var(--spark-yellow)}
+  .hero p{margin:0; max-width:60ch}
+  .badge{display:inline-flex; padding:6px 10px; border-radius:999px; background:rgba(250,204,21,.15); color:var(--spark-yellow); border:1px solid rgba(250,204,21,.4); font-weight:600; font-size:.78rem}
+
+  .grid{
+    display:grid; 
+    gap:8px; /* diminuiu o espaço entre os cards */
+    margin-top:20px; 
+    grid-template-columns: repeat(6, minmax(200px,1fr));
+    padding:0 2px; /* pequeno respiro lateral */
+  }
+  @media (max-width:1280px){ .grid{ grid-template-columns: repeat(3, minmax(220px,1fr)); } }
+  @media (max-width:800px){ .grid{ grid-template-columns: repeat(2, minmax(200px,1fr)); } }
+  @media (max-width:560px){ .grid{ grid-template-columns: 1fr; } }
+
+  .card{background:linear-gradient(180deg, var(--card), #0f1526); border:1px solid var(--card-border); border-radius:18px; padding:7px; box-shadow:0 0 12px #0008;} /* padding interno reduzido */
+  .card h3{margin:0 0 3px; font-size:1.06rem; color:var(--spark-orange)}
+  .card .kicker{display:inline-block; font-weight:800; background:var(--spark-red); color:#fff; padding:4px 10px; border-radius:999px; font-size:.75rem}
+  .results{display:grid; gap:4px; margin-top:8px} /* menor gap interno */
+  .result{padding:4px 2px 2px 8px; border-radius:10px; background:rgba(255,255,255,.03); border:1px solid var(--card-border)}
+  .result span {margin-left: 7px;}
+  .muted{color:var(--fg-muted)}
+  .section{margin-top:16px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+  .chip{border:1px solid var(--card-border); background:rgba(255,255,255,.04); padding:6px 10px; border-radius:999px}
+  footer{margin-top:24px; border-top:1px solid var(--card-border); background:rgba(255,255,255,.02)}
+  .footer-inner{display:flex; justify-content:space-between;}
+  .small{font-size:.9rem}
+  .dice-form{margin-top:8px}
+  .dice-form input{width:50px; padding:4px; border-radius:6px; border:1px solid var(--card-border); background:#000; color:var(--fg)}
+  .dice-form button{margin-left:6px; padding:6px 10px; border-radius:6px; background:var(--spark-red); border:none; color:#fff; cursor:pointer}
+  .dice-output{margin-top:6px; font-size:.9rem; background:rgba(255,255,255,.05); padding:6px; border-radius:6px;}
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand-info">
+          <div class="logo">
+  <span class="number six">6</span>
+  <span class="text">SPARKS</span>
+</div>
+         
+        </div>
+        <div class="donation">
+			<p>Me ajude a manter tudo no ar fazendo uma doação de R$ 0,99 centavos via PIX</p>
+			<canvas id="qrcode"></canvas>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Core com 6 Regras Primordiais</span>
+      <h1>Conte histórias com um sistema que impulsiona a narrativa e quebra a estagnação.</h1>
+      <p>Tudo o que você precisa: vários dados D6 e qualquer coisa para anotar. </p>
+    </section>
+
+    <section>
+      <div class="grid">
+        <!-- Regra 1 -->
+        <article class="card" id="regra-1">
+          <span class="kicker">Regra 1</span>
+          <h3>Habilidade Inicial</h3>
+          <p><strong>“Encarar qualquer desafio”</strong>, <strong>Nível 1</strong>.</p>
+          <ul>
+            <li>Jogador: <strong>6 dados D6</strong>.</li>
+            <li>Mestre: <strong>1 dado D6</strong>.</li>
+          </ul>
+        </article>
+
+        <!-- Regra 2 -->
+        <article class="card" id="regra-2">
+          <span class="kicker">Regra 2</span>
+          <h3>O Oráculo</h3>
+          <ol>
+            <li>Role no mínimo <strong>X dados</strong> (X = nível da habilidade).</li>
+            <li>São necessários <strong>X sucessos</strong> para passar.</li>
+            <li>Você pode rolar mais dados que o mínimo.</li>
+            <li>Na narrativa, vale o <strong>maior dado</strong> obtido.</li>
+            <li>Cada <strong>dado extra</strong> que falhar vai para o <strong>Mestre</strong>.</li>
+          </ol>
+          <div class="section">
+            <p class="muted"><strong>Resultados dos dados:</strong></p>
+            <div class="results">
+              <div class="result"><b>1</b>:<span>Falha e algo muito ruim acontece</span></div>
+              <div class="result"><b>2</b>:<span>Falha</span></div>
+              <div class="result"><b>3</b>:<span>Falha, mas algo diferente acontece</span></div>
+              <div class="result"><b>4</b>:<span>Sucesso, mas algo diferente acontece</span></div>
+              <div class="result"><b>5</b>:<span>Sucesso</span></div>
+              <div class="result"><b>6</b>:<span>Sucesso e algo muito bom acontece</span></div>
+            </div>
+          </div>
+          <div class="section">
+            <form class="dice-form" onsubmit="rollOracle(event)">
+              <label>Quantidade de dados: <input type="number" id="oracle-dice" min="1" value="1"></label>
+              <button type="submit">Rolar</button>
+            </form>
+            <div id="oracle-output" class="dice-output"></div>
+          </div>
+        </article>
+
+        <!-- Regra 3 -->
+        <article class="card" id="regra-3">
+          <span class="kicker">Regra 3</span>
+          <h3>Evolução de Habilidades</h3>
+          <p>Se os <strong>X dados mínimos</strong> saírem com <strong>valores iguais</strong>, você ganha uma <strong>nova habilidade específica</strong> no nível superior.</p>
+          <p><strong>Nível máximo:</strong> 6.</p>
+        </article>
+
+        <!-- Regra 4 -->
+        <article class="card" id="regra-4">
+          <span class="kicker">Regra 4</span>
+          <h3>Conceito Narrativo</h3>
+          <ul>
+            <li>O Mestre pode <strong>gastar 1 dado</strong> para impor um conceito.</li>
+            <li>O dado gasto vai para o <strong>jogador afetado</strong>.</li>
+            <li>Só é permitido se o jogador tiver <strong>menos de 6 dados</strong>.</li>
+          </ul>
+        </article>
+
+        <!-- Regra 5 -->
+        <article class="card" id="regra-5">
+          <span class="kicker">Regra 5</span>
+          <h3>Testes de Desafio</h3>
+          <ol>
+            <li>O Mestre define um <strong>nível de dificuldade</strong>.</li>
+            <li>Role <strong>X dados</strong> (X = nível da habilidade).</li>
+            <li>A <strong>soma</strong> deve ser ≥ dificuldade.</li>
+            <li>Usou mais dados que X? Somam-se apenas os <strong>X maiores valores</strong>.</li>
+          </ol>
+          <p class="muted">Usado quando imposto pelo Mestre ou em <strong>combates</strong>.</p>
+          <div class="section">
+            <form class="dice-form" onsubmit="rollChallenge(event)">
+              <label>Dados a rolar: <input type="number" id="challenge-dice" min="1" value="1"></label>
+              <label>Dificuldade: <input type="number" id="challenge-difficulty" min="1" value="6"></label>
+              <button type="submit">Rolar</button>
+            </form>
+            <div id="challenge-output" class="dice-output"></div>
+          </div>
+        </article>
+
+        <!-- Regra 6 -->
+        <article class="card" id="regra-6">
+          <span class="kicker">Regra 6</span>
+          <h3>Combates</h3>
+          <ol>
+            <li>Todos rolam <strong>todos os dados restantes</strong> → define a <strong>Esquiva</strong>.</li>
+            <li>O <strong>número de dados</strong> é sua <strong>vida</strong>.</li>
+            <li>Ordem das ações: maior Esquiva para menor.</li>
+            <li>Falha do jogador: oponente perde 1 dado para a mesa e passa a vez.</li>
+            <li>Fim do combate: dados na mesa distribuídos aos sobreviventes.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Suplementos (Em Breve)</h2>
+      <div class="chips">
+        <span class="chip">Fantasias Heróicas</span>
+        <span class="chip">Fantasias Sombrias</span>
+        <span class="chip">Fantasias Medievais</span>
+        <span class="chip">Space Opera</span>
+        <span class="chip">Slashers</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Referências</h2>
+      <ul>
+        <li>Brutal</li>
+        <li>Daggerheart</li>
+        <li>FATE</li>
+        <li>Roll for Shoes</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p class="small">© 6Sparks - Sistema de RPG. Todos os direitos reservados.</p>
+      <p class="small">Criador Tiago Abreu</p>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+  <script>
+   const text = "00020126580014BR.GOV.BCB.PIX01368d496a99-1308-4bd3-a111-9b3698746d1c52040000530398654040.995802BR5920Tiago Matos de Abreu6009SAO PAULO62140510Ncqm4BALs863045C3E";
+
+QRCode.toCanvas(document.getElementById('qrcode'), text, {
+  width: 128,
+  color: { dark: '#facc15', light: '#0a0a12' },
+  errorCorrectionLevel: 'H'
+}, function (error) {
+  if (error) console.error(error);
+  else console.log('QR gerado com sucesso!');
+});
+
+    function rollDice(n){
+      const results=[];
+      for(let i=0;i<n;i++){
+        results.push(Math.floor(Math.random()*6)+1);
+      }
+      return results;
+    }
+
+    function rollOracle(e){
+      e.preventDefault();
+      const n=parseInt(document.getElementById('oracle-dice').value)||1;
+      const results=rollDice(n);
+      let successes=results.filter(v=>v>=4).length;
+      let highest=Math.max(...results);
+      let output=`Rolagens: ${results.join(', ')}<br>`;
+      output+=`Maior dado: ${highest}<br>`;
+      output+=`Sucessos: ${successes}`;
+      document.getElementById('oracle-output').innerHTML=output;
+    }
+
+    function rollChallenge(e){
+      e.preventDefault();
+      const n=parseInt(document.getElementById('challenge-dice').value)||1;
+      const difficulty=parseInt(document.getElementById('challenge-difficulty').value)||1;
+      const results=rollDice(n);
+      const sum=results.reduce((a,b)=>a+b,0);
+      let output=`Rolagens: ${results.join(', ')}<br>`;
+      output+=`Soma: ${sum}<br>`;
+      output+= sum>=difficulty ? `<b style='color:${'var(--spark-yellow)'}'>Sucesso! (≥ ${difficulty})</b>` : `<b style='color:${'var(--spark-red)'}'>Falha! (< ${difficulty})</b>`;
+      document.getElementById('challenge-output').innerHTML=output;
+    }
+  </script>
+</body>
+</html>

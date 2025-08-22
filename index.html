@@ -98,7 +98,7 @@
 
   .hero{padding:40px 16px 24px}
   .hero h1{margin:0 0 8px; font-size:clamp(1.6rem, 2vw, 2.2rem); color:var(--spark-yellow)}
-  .hero p{margin:0; max-width:60ch}
+  .hero p{margin:0; max-width:120ch}
   .badge{display:inline-flex; padding:6px 10px; border-radius:999px; background:rgba(250,204,21,.15); color:var(--spark-yellow); border:1px solid rgba(250,204,21,.4); font-weight:600; font-size:.78rem}
 
   .grid{
@@ -123,12 +123,39 @@
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
   .chip{border:1px solid var(--card-border); background:rgba(255,255,255,.04); padding:6px 10px; border-radius:999px}
   footer{margin-top:24px; border-top:1px solid var(--card-border); background:rgba(255,255,255,.02)}
-  .footer-inner{display:flex; justify-content:space-between;}
+  .footer-inner{display:flex; justify-content:space-between; align-items:center;}
   .small{font-size:.9rem}
   .dice-form{margin-top:8px}
   .dice-form input{width:50px; padding:4px; border-radius:6px; border:1px solid var(--card-border); background:#000; color:var(--fg)}
   .dice-form button{margin-left:6px; padding:6px 10px; border-radius:6px; background:var(--spark-red); border:none; color:#fff; cursor:pointer}
   .dice-output{margin-top:6px; font-size:.9rem; background:rgba(255,255,255,.05); padding:6px; border-radius:6px;}
+ol {
+  list-style-type: lower-roman;
+  padding: 14px;
+}
+
+/* Estilo do botão de dúvidas/sugestões */
+.feedback-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--spark-yellow);
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 10px #0006;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+.feedback-button:hover {
+  background: var(--spark-orange);
+  transform: scale(1.05);
+}
+.feedback-button svg {
+  width: 18px;
+  height: 18px;
+}
 </style>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -154,9 +181,9 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="badge">Core com 6 Regras Primordiais</span>
+      <span class="badge">Core</span>
       <h1>Conte histórias com um sistema que impulsiona a narrativa e quebra a estagnação.</h1>
-      <p>Tudo o que você precisa: vários dados D6 e qualquer coisa para anotar. </p>
+      <p>Você vai precisar de 6D6 para cada jogador +1D6 para o Mestre e tambem qualquer coisa para anotar. </p>
     </section>
 
     <section>
@@ -165,24 +192,35 @@
         <article class="card" id="regra-1">
           <span class="kicker">Regra 1</span>
           <h3>Habilidade Inicial</h3>
-          <p><strong>“Encarar qualquer desafio”</strong>, <strong>Nível 1</strong>.</p>
-          <ul>
-            <li>Jogador: <strong>6 dados D6</strong>.</li>
-            <li>Mestre: <strong>1 dado D6</strong>.</li>
-          </ul>
+          <p>Os jogadores começam com a habilidade básica <strong>“Encarar qualquer desafio”</strong>, no <strong>Nível 1</strong>.</p>
+	  <p>O jogador inicia com 6D6<br>O mestre inicia com 1D6</p>
         </article>
-
-        <!-- Regra 2 -->
+	
+	<!-- Regra 2 -->
         <article class="card" id="regra-2">
           <span class="kicker">Regra 2</span>
+          <h3>Evolução de Habilidades</h3>
+	  <p>As rolagens são feitas utilizando X dados, onde <strong>X é igual o nível da Habilidade</strong>.</p>
+          <p>Se os <strong>X dados</strong> saírem com <strong>valores iguais</strong>, você ganha uma <strong>nova habilidade específica</strong> no nível superior.</p>
+          <p><strong>Nível máximo:</strong> 6.</p>
+        </article>
+
+        <!-- Regra 3 -->
+        <article class="card" id="regra-3">
+          <span class="kicker">Regra 3</span>
           <h3>O Oráculo</h3>
+          <p>Quando o jogador desejar fazer algo por conta própria, o teste será realizado através do Oráculo:</p>
           <ol>
             <li>Role no mínimo <strong>X dados</strong> (X = nível da habilidade).</li>
             <li>São necessários <strong>X sucessos</strong> para passar.</li>
-            <li>Você pode rolar mais dados que o mínimo.</li>
-            <li>Na narrativa, vale o <strong>maior dado</strong> obtido.</li>
+            <li>Você pode rolar mais dados que o mínimo para melhorar sua chance de sucesso.</li>
+            <li>Para a narrativa, considere o <strong>maior valor</strong> obtido.</li>
             <li>Cada <strong>dado extra</strong> que falhar vai para o <strong>Mestre</strong>.</li>
+            <li>Outros jogadores podem ajudar na rolagem dando vantagem ao jogador, rolando apenas 1D6, em caso de sucesso, adiona na quantidade de sucessos, em caso de falha esse dado também é perdido para o mestre.</li>
           </ol>
+	  <p class="muted">Oráculo = Iniciativa do jogador, decisões próprias: "Quero tentar..."</p>
+          <p class="muted">Exemplo 1: "Quero tentar encontrar um atalho para poupar tempo."</p>
+	  <p class="muted">Exemplo 2: "Quero tentar convencer o guarda a me deixar."</p>
           <div class="section">
             <p class="muted"><strong>Resultados dos dados:</strong></p>
             <div class="results">
@@ -203,36 +241,35 @@
           </div>
         </article>
 
-        <!-- Regra 3 -->
-        <article class="card" id="regra-3">
-          <span class="kicker">Regra 3</span>
-          <h3>Evolução de Habilidades</h3>
-          <p>Se os <strong>X dados mínimos</strong> saírem com <strong>valores iguais</strong>, você ganha uma <strong>nova habilidade específica</strong> no nível superior.</p>
-          <p><strong>Nível máximo:</strong> 6.</p>
-        </article>
-
         <!-- Regra 4 -->
         <article class="card" id="regra-4">
           <span class="kicker">Regra 4</span>
           <h3>Conceito Narrativo</h3>
-          <ul>
+          <p>É uma mudança ou imposição narrativa feita pelo Mestre, que altera a cena, a percepção ou o estado de um personagem, quando fizer sentido, o mestre pode evocar um desses conceitos para conceder desvantagem a uma rolagem.</p>
+          <ol>
             <li>O Mestre pode <strong>gastar 1 dado</strong> para impor um conceito.</li>
             <li>O dado gasto vai para o <strong>jogador afetado</strong>.</li>
             <li>Só é permitido se o jogador tiver <strong>menos de 6 dados</strong>.</li>
-          </ul>
+            <li>usar desvantagem significa que o mestre rolará 1D6 e irá subtrair esse valor nos Testes de Desafios.</li>
+          </ol>
+          <p class="muted">Exemplo 1: “Ferido emocionalmente após a missão”</p>
+          <p class="muted">Exemplo 2: “Dor de cabeça constante após usar magia”</p>
         </article>
 
         <!-- Regra 5 -->
         <article class="card" id="regra-5">
           <span class="kicker">Regra 5</span>
           <h3>Testes de Desafio</h3>
+          <p>Os testes de desafios são solicitados pelo mestre quando necessário</p>
           <ol>
             <li>O Mestre define um <strong>nível de dificuldade</strong>.</li>
             <li>Role <strong>X dados</strong> (X = nível da habilidade).</li>
-            <li>A <strong>soma</strong> deve ser ≥ dificuldade.</li>
+            <li>A <strong>soma</strong> deve ser <strong>Maior ou Igual</strong> a dificuldade.</li>
             <li>Usou mais dados que X? Somam-se apenas os <strong>X maiores valores</strong>.</li>
           </ol>
-          <p class="muted">Usado quando imposto pelo Mestre ou em <strong>combates</strong>.</p>
+          <p class="muted">Desafio = O mundo reage, o Mestre apresenta obstáculos: "Você precisa superar..."</p>
+          <p class="muted">Exemplo 1: "Parece haver uma armadilha. Dificuldade 12 para desarmar."</p>
+	  <p class="muted">Exemplo 2: "Vocês estão sendo perseguidos. Escalar o muro tem Dificuldade 10."</p>
           <div class="section">
             <form class="dice-form" onsubmit="rollChallenge(event)">
               <label>Dados a rolar: <input type="number" id="challenge-dice" min="1" value="1"></label>
@@ -247,12 +284,17 @@
         <article class="card" id="regra-6">
           <span class="kicker">Regra 6</span>
           <h3>Combates</h3>
+          <p>Ao iniciar um combate:</p>
           <ol>
-            <li>Todos rolam <strong>todos os dados restantes</strong> → define a <strong>Esquiva</strong>.</li>
-            <li>O <strong>número de dados</strong> é sua <strong>vida</strong>.</li>
-            <li>Ordem das ações: maior Esquiva para menor.</li>
-            <li>Falha do jogador: oponente perde 1 dado para a mesa e passa a vez.</li>
-            <li>Fim do combate: dados na mesa distribuídos aos sobreviventes.</li>
+            <li>Cada jogador, incluindo o mestre rolam <strong>todos os dados restantes</strong>, a soma valor define a <strong>Esquiva</strong> de cada um dos jogadores.</li>
+            <li>A <strong>quantidade de dados</strong> rolados é sua <strong>vida</strong>.</li>
+            <li>A iniciativa será do jogador com maior Esquiva para menor.</li>            
+          </ol>
+          <p>Turnos:</p>
+	  <ol>
+            <li>Todos fazem suas ações, quando ocorrer uma falha, passará a ser a vez do mestre</li>
+            <li>Os dados que falharem durante o combate, ao inves de ir para o mestre como de costume, é perdido para a Mesa.</li>
+            <li>No Fim do combate, todos os dados na mesa são distribuídos aos sobreviventes.</li>
           </ol>
         </article>
       </div>
@@ -284,6 +326,13 @@
     <div class="wrap footer-inner">
       <p class="small">© 6Sparks - Sistema de RPG. Todos os direitos reservados.</p>
       <p class="small">Criador Tiago Abreu</p>
+      <!-- Botão dúvidas/sugestões -->
+      <a class="feedback-button" href="https://docs.google.com/forms/d/e/1FAIpQLSew28OjlEqRUtMR-47TTfAAXk-8wz9Iz03XhxO_HmyGtqkofg/viewform?usp=header" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20 2H4a2 2 0 00-2 2v14l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/>
+        </svg>
+        Deixe sua dúvida ou sugestão
+      </a>
     </div>
   </footer>
 

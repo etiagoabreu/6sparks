@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Árvore de Habilidades</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200vh;
+    }
+    svg {
+      font: 12px sans-serif;
+    }
+    .node text {
+	  fill: #000;
+	  font-size: 10px;  /* fonte menor */
+	  font-weight: bold;
+	  text-anchor: middle; /* centraliza o texto */
+	}
+  </style>
+</head>
+<body>
+<svg width="4000" height="1600"></svg>
+
+<script>
+const data = {
+  name: "Fazer qualquer coisa (1)",
+  children: [
+  { 
+    name: "Combate (2)", 
+    children: [
+      { 
+        name: "Luta (3)", 
+        children: [
+          { 
+            name: "Socos (4)", 
+            children: [
+              { 
+                name: "Karate (5)", 
+                children: [
+                  { name: "Jab (6)" },
+                  { name: "Uppercut (6)" },
+                  { name: "Cross (6)" }
+                ]
+              },
+              { 
+                name: "Boxe (5)", 
+                children: [
+                  { name: "Gancho (6)" },
+                  { name: "Direto (6)" },
+                  { name: "Soco Rápido (6)" }
+                ]
+              }
+            ]
+          },
+          { 
+            name: "Chutes (4)", 
+            children: [
+              { 
+                name: "Taekwondo (5)", 
+                children: [
+                  { name: "Chute Frontal (6)" },
+                  { name: "Chute Lateral (6)" },
+                  { name: "Chute Circular (6)" }
+                ]
+              },
+              { 
+                name: "Muay Thai (5)", 
+                children: [
+                  { name: "Chute de Joelho (6)" },
+                  { name: "Chute Ascendente (6)" },
+                  { name: "Chute Descendente (6)" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      { 
+        name: "Arma Branca (3)", 
+        children: [
+          { 
+            name: "Espadas (4)", 
+            children: [
+              { 
+                name: "Espada Longa (5)", 
+                children: [
+                  { name: "Estocada (6)" },
+                  { name: "Corte Horizontal (6)" },
+                  { name: "Corte Descendente (6)" }
+                ]
+              },
+              { 
+                name: "Espada Curta (5)", 
+                children: [
+                  { name: "Corte Rápido (6)" },
+                  { name: "Golpe Preciso (6)" },
+                  { name: "Estocada (6)" }
+                ]
+              }
+            ]
+          },
+          { 
+            name: "Machados (4)", 
+            children: [
+              { 
+                name: "Machado de Batalha (5)", 
+                children: [
+                  { name: "Corte Poderoso (6)" },
+                  { name: "Ataque Giratório (6)" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      { 
+        name: "Arma de Fogo (3)", 
+        children: [
+          { 
+            name: "Pistolas (4)", 
+            children: [
+              { 
+                name: "Revolver (5)", 
+                children: [
+                  { name: "Tiro Rápido (6)" },
+                  { name: "Tiro Preciso (6)" }
+                ]
+              },
+              { 
+                name: "Semi-automática (5)", 
+                children: [
+                  { name: "Rajada (6)" },
+                  { name: "Tiro Longo Alcance (6)" }
+                ]
+              }
+            ]
+          },
+          { 
+            name: "Rifles (4)", 
+            children: [
+              { 
+                name: "Rifle de Precisão (5)", 
+                children: [
+                  { name: "Tiro Longo (6)" },
+                  { name: "Tiro Silencioso (6)" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  { 
+    name: "Percepção (2)", 
+    children: [
+      { 
+        name: "Audição (3)", 
+        children: [
+          { name: "Escuta Atenta (4)", children: [{ name: "Passos (5)", children: [{ name: "Passos Leves (6)" }, { name: "Passos Pesados (6)" }] }, { name: "Conversas (5)", children: [{ name: "Sussurros (6)" }, { name: "Diálogos Normais (6)" }] }] }
+        ]
+      },
+      { 
+        name: "Visão (3)", 
+        children: [
+          { name: "Observação Detalhada (4)", children: [{ name: "Objetos (5)", children: [{ name: "Pequenos (6)" }, { name: "Grandes (6)" }] }, { name: "Movimentos (5)", children: [{ name: "Rápidos (6)" }, { name: "Lentos (6)" }] }] }
+        ]
+      },
+      { 
+        name: "Olfato (3)", 
+        children: [
+          { name: "Rastreio (4)", children: [{ name: "Animais (5)", children: [{ name: "Presas (6)" }, { name: "Predadores (6)" }] }, { name: "Pessoas (5)", children: [{ name: "Vivos (6)" }, { name: "Mortos (6)" }] }] }
+        ]
+      },
+      { 
+        name: "Intuição/Instinto (3)", 
+        children: [
+          { name: "Pressentir Perigo (4)", children: [{ name: "Perigo Natural (5)", children: [{ name: "Animais (6)" }, { name: "Fenômenos (6)" }] }, { name: "Perigo Humano (5)", children: [{ name: "Inimigos (6)" }, { name: "Armadilhas (6)" }] }] }
+        ]
+      },
+      { 
+        name: "Observação de padrões (3)", 
+        children: [
+          { name: "Análise (4)", children: [{ name: "Sequências (5)", children: [{ name: "Naturais (6)" }, { name: "Criadas (6)" }] }, { name: "Comportamentos (5)", children: [{ name: "Animais (6)" }, { name: "Pessoas (6)" }] }] }
+        ]
+      }
+    ]
+  },
+
+  { 
+    name: "Conhecimento (2)", 
+    children: [
+      { name: "Ciência (3)", children: [{ name: "Biologia (4)", children: [{ name: "Plantas (5)", children: [{ name: "Medicinais (6)" }, { name: "Tóxicas (6)" }] }, { name: "Animais (5)", children: [{ name: "Domesticados (6)" }, { name: "Selvagens (6)" }] }] }, { name: "Química (4)", children: [{ name: "Compostos (5)", children: [{ name: "Naturais (6)" }, { name: "Sintéticos (6)" }] }, { name: "Reações (5)", children: [{ name: "Seguras (6)" }, { name: "Perigosas (6)" }] }] }] },
+      { name: "Magia (3)", children: [{ name: "Elemental (4)", children: [{ name: "Fogo (5)", children: [{ name: "Bola de Fogo (6)" }, { name: "Chama Contínua (6)" }] }, { name: "Água (5)", children: [{ name: "Gelo (6)" }, { name: "Onda (6)" }] }] }, { name: "Encantamentos (4)", children: [{ name: "Armaduras (5)", children: [{ name: "Proteção (6)" }, { name: "Reflexão (6)" }] }, { name: "Armas (5)", children: [{ name: "Afiada (6)" }, { name: "Mágica (6)" }] }] }] },
+      { name: "Religião (3)", children: [{ name: "Cultos (4)", children: [{ name: "Rituais (5)", children: [{ name: "Sagrados (6)" }, { name: "Ocultos (6)" }] }, { name: "Devoção (5)", children: [{ name: "Fervor (6)" }, { name: "Cauteloso (6)" }] }] }] },
+      { name: "Política (3)", children: [{ name: "Governos (4)", children: [{ name: "Monarquia (5)", children: [{ name: "Centralizada (6)" }, { name: "Descentralizada (6)" }] }, { name: "República (5)", children: [{ name: "Parlamentar (6)" }, { name: "Presidencial (6)" }] }] }] },
+      { name: "Linguística (3)", children: [{ name: "Idiomas (4)", children: [{ name: "Falados (5)", children: [{ name: "Comuns (6)" }, { name: "Raros (6)" }] }, { name: "Escrita (5)", children: [{ name: "Alfabeto (6)" }, { name: "Ideogramas (6)" }] }] }] }
+    ]
+  },
+
+  { 
+    name: "Habilidade manual (2)", 
+    children: [
+      { name: "Artesanato (3)", children: [{ name: "Escultura (4)", children: [{ name: "Madeira (5)", children: [{ name: "Pequena (6)" }, { name: "Grande (6)" }] }, { name: "Pedra (5)", children: [{ name: "Decoração (6)" }, { name: "Funcional (6)" }] }] }] },
+      { name: "Conserto/Manutenção (3)", children: [{ name: "Armas (4)", children: [{ name: "Espadas (5)", children: [{ name: "Simples (6)" }, { name: "Complexa (6)" }] }, { name: "Arcos (5)", children: [{ name: "Simples (6)" }, { name: "Complexa (6)" }] }] }] },
+      { name: "Culinária (3)", children: [{ name: "Preparação (4)", children: [{ name: "Refeições (5)", children: [{ name: "Simples (6)" }, { name: "Elaboradas (6)" }] }, { name: "Poções (5)", children: [{ name: "Medicinais (6)" }, { name: "Tóxicas (6)" }] }] }] },
+      { name: "Construção (3)", children: [{ name: "Estruturas (4)", children: [{ name: "Abrigos (5)", children: [{ name: "Simples (6)" }, { name: "Fortes (6)" }] }, { name: "Pontes (5)", children: [{ name: "Pequenas (6)" }, { name: "Grandes (6)" }] }] }] },
+      { name: "Armas e ferramentas (3)", children: [{ name: "Manuseio (4)", children: [{ name: "Faca (5)", children: [{ name: "Lançamento (6)" }, { name: "Corte (6)" }] }, { name: "Machado (5)", children: [{ name: "Corte (6)" }, { name: "Golpe Pesado (6)" }] }] }] }
+    ]
+  },
+
+  { 
+    name: "Social (2)", 
+    children: [
+      { name: "Persuasão (3)", children: [{ name: "Convencer (4)", children: [{ name: "Argumento Lógico (5)", children: [{ name: "Simples (6)" }, { name: "Complexo (6)" }] }, { name: "Apelo Emocional (5)", children: [{ name: "Leve (6)" }, { name: "Forte (6)" }] }] }] },
+      { name: "Negociação/Comércio (3)", children: [{ name: "Barganha (4)", children: [{ name: "Itens Simples (5)", children: [{ name: "Compra (6)" }, { name: "Venda (6)" }] }, { name: "Itens Valiosos (5)", children: [{ name: "Compra (6)" }, { name: "Venda (6)" }] }] }] },
+      { name: "Intimidação (3)", children: [{ name: "Ameaça (4)", children: [{ name: "Verbal (5)", children: [{ name: "Sutil (6)" }, { name: "Agressiva (6)" }] }, { name: "Física (5)", children: [{ name: "Leve (6)" }, { name: "Pesada (6)" }] }] }] },
+      { name: "Carisma/Encanto (3)", children: [{ name: "Encantar (4)", children: [{ name: "Simples (5)", children: [{ name: "Sorriso (6)" }, { name: "Gestos (6)" }] }, { name: "Avançado (5)", children: [{ name: "Discurso (6)" }, { name: "Atuação (6)" }] }] }] },
+      { name: "Diplomacia (3)", children: [{ name: "Mediação (4)", children: [{ name: "Pequenos Conflitos (5)", children: [{ name: "Entre Amigos (6)" }, { name: "Entre Aliados (6)" }] }, { name: "Grandes Conflitos (5)", children: [{ name: "Entre Nações (6)" }, { name: "Entre Facções (6)" }] }] }] }
+    ]
+  }
+]
+
+};
+
+const width = 1600;
+const radius = width / 2 - 100;
+
+const tree = d3.tree()
+  .size([2 * Math.PI, radius - 100])
+  .separation((a, b) => (a.parent == b.parent ? 1 : 2) / a.depth);
+
+const root = tree(d3.hierarchy(data));
+
+const svg = d3.select("svg")
+  .attr("viewBox", [-width / 2, -width / 2, width, width]);
+
+// links
+svg.append("g")
+  .attr("fill", "none")
+  .attr("stroke", "#555")
+  .attr("stroke-opacity", 0.6)
+  .attr("stroke-width", 1.5)
+  .selectAll("path")
+  .data(root.links())
+  .join("path")
+  .attr("d", d3.linkRadial()
+    .angle(d => d.x)
+    .radius(d => d.y));
+
+// cores para os ramos principais
+const colorMap = {
+  "Combate (2)": "#FF6347",   // vermelho tomate
+  "Percepção (2)": "#1E90FF",  // azul
+  "Conhecimento (2)": "#32CD32",     // verde
+  "Habilidade manual (2)": "#FFA500",   // laranja
+  "Social (2)": "#FF69B4",  // rosa
+};
+
+// atribui cor a cada nó baseado no pai
+root.descendants().forEach(d => {
+  if (d.depth === 1) {
+    d.color = colorMap[d.data.name]; // nós do primeiro nível
+  } else if (d.depth > 1) {
+    d.color = d.parent.color;       // filhos herdam cor do pai
+  } else {
+    d.color = "#fff";               // raiz
+  }
+});
+
+// nós
+const node = svg.append("g")
+  .selectAll("g")
+  .data(root.descendants())
+  .join("g")
+  .attr("transform", d => `
+    rotate(${d.x * 180 / Math.PI - 90})
+    translate(${d.y},0)
+  `);
+
+node.append("circle")
+  .attr("r", 6)
+  .attr("fill", d => d.color);
+
+node.append("text")
+  .attr("dy", "0.31em")
+  .attr("x", d => d.x < Math.PI ? 10 : -10)
+  .attr("text-anchor", d => d.x < Math.PI ? "start" : "end")
+  .attr("transform", d => d.x >= Math.PI ? "rotate(180)" : null)
+  .text(d => d.data.name);
+</script>
+</body>
+</html>

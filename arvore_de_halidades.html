@@ -13,14 +13,8 @@
       height: 200vh;
     }
     svg {
-      font: 12px sans-serif;
+      font: 14px sans-serif;
     }
-    .node text {
-	  fill: #000;
-	  font-size: 10px;  /* fonte menor */
-	  font-weight: bold;
-	  text-anchor: middle; /* centraliza o texto */
-	}
   </style>
 </head>
 <body>
@@ -185,7 +179,7 @@ const data = {
         ]
       },
       { 
-        name: "Observação de padrões (3)", 
+        name: "Padrões (3)", 
         children: [
           { name: "Análise (4)", children: [{ name: "Sequências (5)", children: [{ name: "Naturais (6)" }, { name: "Criadas (6)" }] }, { name: "Comportamentos (5)", children: [{ name: "Animais (6)" }, { name: "Pessoas (6)" }] }] }
         ]
@@ -205,13 +199,13 @@ const data = {
   },
 
   { 
-    name: "Habilidade manual (2)", 
+    name: "Habilidade (2)", 
     children: [
       { name: "Artesanato (3)", children: [{ name: "Escultura (4)", children: [{ name: "Madeira (5)", children: [{ name: "Pequena (6)" }, { name: "Grande (6)" }] }, { name: "Pedra (5)", children: [{ name: "Decoração (6)" }, { name: "Funcional (6)" }] }] }] },
-      { name: "Conserto/Manutenção (3)", children: [{ name: "Armas (4)", children: [{ name: "Espadas (5)", children: [{ name: "Simples (6)" }, { name: "Complexa (6)" }] }, { name: "Arcos (5)", children: [{ name: "Simples (6)" }, { name: "Complexa (6)" }] }] }] },
+      { name: "Conserto (3)", children: [{ name: "Armas (4)", children: [{ name: "Espadas (5)", children: [{ name: "Simples (6)" }, { name: "Complexa (6)" }] }, { name: "Arcos (5)", children: [{ name: "Simples (6)" }, { name: "Complexa (6)" }] }] }] },
       { name: "Culinária (3)", children: [{ name: "Preparação (4)", children: [{ name: "Refeições (5)", children: [{ name: "Simples (6)" }, { name: "Elaboradas (6)" }] }, { name: "Poções (5)", children: [{ name: "Medicinais (6)" }, { name: "Tóxicas (6)" }] }] }] },
       { name: "Construção (3)", children: [{ name: "Estruturas (4)", children: [{ name: "Abrigos (5)", children: [{ name: "Simples (6)" }, { name: "Fortes (6)" }] }, { name: "Pontes (5)", children: [{ name: "Pequenas (6)" }, { name: "Grandes (6)" }] }] }] },
-      { name: "Armas e ferramentas (3)", children: [{ name: "Manuseio (4)", children: [{ name: "Faca (5)", children: [{ name: "Lançamento (6)" }, { name: "Corte (6)" }] }, { name: "Machado (5)", children: [{ name: "Corte (6)" }, { name: "Golpe Pesado (6)" }] }] }] }
+      { name: "Armas (3)", children: [{ name: "Manuseio (4)", children: [{ name: "Faca (5)", children: [{ name: "Lançamento (6)" }, { name: "Corte (6)" }] }, { name: "Machado (5)", children: [{ name: "Corte (6)" }, { name: "Golpe Pesado (6)" }] }] }] }
     ]
   },
 
@@ -219,10 +213,10 @@ const data = {
     name: "Social (2)", 
     children: [
       { name: "Persuasão (3)", children: [{ name: "Convencer (4)", children: [{ name: "Argumento Lógico (5)", children: [{ name: "Simples (6)" }, { name: "Complexo (6)" }] }, { name: "Apelo Emocional (5)", children: [{ name: "Leve (6)" }, { name: "Forte (6)" }] }] }] },
-      { name: "Negociação/Comércio (3)", children: [{ name: "Barganha (4)", children: [{ name: "Itens Simples (5)", children: [{ name: "Compra (6)" }, { name: "Venda (6)" }] }, { name: "Itens Valiosos (5)", children: [{ name: "Compra (6)" }, { name: "Venda (6)" }] }] }] },
+      { name: "Negociação (3)", children: [{ name: "Barganha (4)", children: [{ name: "Itens Simples (5)", children: [{ name: "Compra (6)" }, { name: "Venda (6)" }] }, { name: "Itens Valiosos (5)", children: [{ name: "Compra (6)" }, { name: "Venda (6)" }] }] }] },
       { name: "Intimidação (3)", children: [{ name: "Ameaça (4)", children: [{ name: "Verbal (5)", children: [{ name: "Sutil (6)" }, { name: "Agressiva (6)" }] }, { name: "Física (5)", children: [{ name: "Leve (6)" }, { name: "Pesada (6)" }] }] }] },
-      { name: "Carisma/Encanto (3)", children: [{ name: "Encantar (4)", children: [{ name: "Simples (5)", children: [{ name: "Sorriso (6)" }, { name: "Gestos (6)" }] }, { name: "Avançado (5)", children: [{ name: "Discurso (6)" }, { name: "Atuação (6)" }] }] }] },
-      { name: "Diplomacia (3)", children: [{ name: "Mediação (4)", children: [{ name: "Pequenos Conflitos (5)", children: [{ name: "Entre Amigos (6)" }, { name: "Entre Aliados (6)" }] }, { name: "Grandes Conflitos (5)", children: [{ name: "Entre Nações (6)" }, { name: "Entre Facções (6)" }] }] }] }
+      { name: "Carisma (3)", children: [{ name: "Encantar (4)", children: [{ name: "Simples (5)", children: [{ name: "Sorriso (6)" }, { name: "Gestos (6)" }] }, { name: "Avançado (5)", children: [{ name: "Discurso (6)" }, { name: "Atuação (6)" }] }] }] },
+      { name: "Diplomacia (3)", children: [{ name: "Mediação (4)", children: [{ name: "Conflitos Menor (5)", children: [{ name: "Entre Amigos (6)" }, { name: "Entre Aliados (6)" }] }, { name: "Conflitos Maior (5)", children: [{ name: "Entre Nações (6)" }, { name: "Entre Facções (6)" }] }] }] }
     ]
   }
 ]
@@ -245,8 +239,8 @@ const svg = d3.select("svg")
 svg.append("g")
   .attr("fill", "none")
   .attr("stroke", "#555")
-  .attr("stroke-opacity", 0.6)
-  .attr("stroke-width", 1.5)
+  .attr("stroke-opacity", 0.3)
+  .attr("stroke-width", 1)
   .selectAll("path")
   .data(root.links())
   .join("path")
@@ -259,7 +253,7 @@ const colorMap = {
   "Combate (2)": "#FF6347",   // vermelho tomate
   "Percepção (2)": "#1E90FF",  // azul
   "Conhecimento (2)": "#32CD32",     // verde
-  "Habilidade manual (2)": "#FFA500",   // laranja
+  "Habilidade (2)": "#FFA500",   // laranja
   "Social (2)": "#FF69B4",  // rosa
 };
 
@@ -270,7 +264,7 @@ root.descendants().forEach(d => {
   } else if (d.depth > 1) {
     d.color = d.parent.color;       // filhos herdam cor do pai
   } else {
-    d.color = "#fff";               // raiz
+    d.color = "#000";               // raiz
   }
 });
 
@@ -285,7 +279,7 @@ const node = svg.append("g")
   `);
 
 node.append("circle")
-  .attr("r", 6)
+  .attr("r", 9)
   .attr("fill", d => d.color);
 
 node.append("text")
